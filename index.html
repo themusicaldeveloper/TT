@@ -1,245 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SOCET weekly timetable" />
-  <title>SOCET Weekly Timetable</title>
-  <style>
-    :root {
-      --header-bg: #d9e7f5;
-      --recess-bg: #34a853;
-      --lab-bg: #fff600;
-      --border: #111;
-      --page-bg: #f4f7fb;
-      --card-bg: #fff;
-      --text: #111;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: var(--page-bg);
-    }
-
-    .page {
-      max-width: 1450px;
-      margin: 0 auto;
-      background: var(--card-bg);
-      padding: 14px;
-      border-radius: 10px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      text-align: center;
-      font-size: clamp(22px, 3vw, 34px);
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      min-width: 1240px;
-      border-collapse: collapse;
-      table-layout: fixed;
-      background: #fff;
-    }
-
-    th,
-    td {
-      border: 2px solid var(--border);
-      text-align: center;
-      vertical-align: middle;
-      padding: 7px 6px;
-      font-size: 18px;
-      line-height: 1.25;
-      height: 47px;
-      white-space: normal;
-    }
-
-    thead th {
-      background: var(--header-bg);
-      font-weight: 500;
-      font-size: 19px;
-    }
-
-    th.time,
-    td.time {
-      width: 260px;
-      min-width: 260px;
-      background: var(--header-bg);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .recess {
-      background: var(--recess-bg);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      height: 27px;
-      padding: 2px 6px;
-    }
-
-    .highlight {
-      background: var(--lab-bg);
-    }
-
-    .updated {
-      margin-top: 4px;
-      text-align: right;
-      font-size: 18px;
-      padding-right: 8px;
-    }
-
-    @media (max-width: 700px) {
-      body {
-        padding: 8px;
-      }
-
-      .page {
-        padding: 8px;
-        border-radius: 6px;
-      }
-
-      th,
-      td {
-        font-size: 15px;
-        padding: 6px 4px;
-      }
-
-      thead th {
-        font-size: 16px;
-      }
-
-      .updated {
-        font-size: 14px;
-      }
-    }
-
-    @media print {
-      body {
-        padding: 0;
-        background: #fff;
-      }
-
-      .page {
-        max-width: none;
-        padding: 0;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      h1 {
-        display: none;
-      }
-
-      .table-wrap {
-        overflow: visible;
-      }
-
-      table {
-        min-width: 0;
-      }
-
-      th,
-      td {
-        font-size: 12px;
-        padding: 4px 3px;
-      }
-
-      .updated {
-        font-size: 12px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive SOCET Semester II timetable for FAI and LDP-II">
+<title>SOCET · Semester II Timetable</title>
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--ink:#18263d;--muted:#65748a;--line:#e0e7ef;--navy:#102e4d;--accent:#126b65;--teal:#087f78;--lab:#006e69;--lab-bg:#e0f5ef;--fai:#9b5904;--fai-bg:#fff1d9;--lecture:#3854a4;--lecture-bg:#edf1ff;--break:#526579;--break-bg:#eef2f6;--shadow:0 9px 28px #1938540b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);font-size:15px;line-height:1.45}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #169a93;outline-offset:3px}button{color:inherit}button:disabled{cursor:default;opacity:.45}h1,h2,h3,p{margin:0}button,select{touch-action:manipulation}
+.shell{max-width:1500px;margin:auto;padding:26px 30px 40px}.hero{background:linear-gradient(115deg,#102e4d,#164b61 72%,#166b67);color:#fff;padding:26px 32px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 16px 35px #102e4d22;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-130px;pointer-events:none}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#91dcd2;margin-bottom:5px}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.16;letter-spacing:-.05em;font-weight:750}.hero p{color:#d5e5ea;margin-top:8px}.clock{text-align:right;flex-shrink:0;z-index:1}.clock strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.clock small{color:#d5e5ea}.clock .date{font-size:13px;color:#e3eff2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:10px}.stat-label{color:var(--muted);font-size:12px;font-weight:650}.stat strong{font-size:25px;font-weight:750;display:block;line-height:1.2;letter-spacing:-.04em}.stat-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:18px;background:#eff3f8}.stat:nth-child(2) .stat-icon{background:var(--fai-bg)}.stat:nth-child(3) .stat-icon{background:var(--lab-bg)}.stat:nth-child(4) .stat-icon{background:var(--lecture-bg)}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}.toolbar{padding:18px 20px 15px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:15px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.seg{display:flex;background:#eef2f6;border-radius:12px;padding:4px;gap:3px}.seg button{background:transparent;border:0;border-radius:9px;padding:8px 14px;color:var(--muted);font-weight:650;font-size:13px}.seg button[aria-pressed=true]{background:white;color:var(--navy);box-shadow:0 2px 8px #223b5420}.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:650;font-size:13px;min-height:40px;transition:background .18s,border-color .18s}.btn:hover{background:#edf8f6;border-color:#85bbb7}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.primary:hover{background:#214e6c}.actions{display:flex;gap:8px;flex-wrap:wrap}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 5px;min-width:0;text-align:center;transition:background .15s,border-color .15s,transform .15s}.day:hover{transform:translateY(-2px);border-color:#79b4b0}.day strong,.day span{display:block}.day strong{font-size:14px}.day span{font-size:11px;color:var(--muted);margin-top:2px}.day[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}.day[aria-pressed=true] span{color:#d6e3eb}.day.is-today:not([aria-pressed=true]){border-color:var(--teal);color:var(--teal)}.day.is-today:after{content:"";display:inline-block;width:5px;height:5px;background:#26bbaa;border-radius:99px;vertical-align:middle}
+.filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}.field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}select{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:0 8px;font-size:13px}.check{display:flex;align-items:center;gap:6px;font-size:13px;min-height:40px;color:var(--muted);white-space:nowrap;cursor:pointer}.check input{accent-color:var(--teal);width:16px;height:16px}
+.content{padding:20px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:16px;flex-wrap:wrap}.section-head h2{font-size:22px;letter-spacing:-.035em}.section-head p{font-size:13px;color:var(--muted);margin-top:3px}.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:4px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.fai{background:#d99a38}.dot.lab{background:#169d87}.dot.lecture{background:#6d84d7}.dot.break{background:#9aa9b7}
+.live-banner{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #cce6e0;background:#f0faf7;border-radius:12px;margin-bottom:18px}.live-banner .signal{width:10px;height:10px;flex-shrink:0;background:var(--teal);border-radius:50%;box-shadow:0 0 0 5px #139b8718}.signal.pulse{animation:pulse 2s infinite}.live-banner strong{font-size:14px;display:block;color:#126b65}.live-banner span{font-size:12px;color:#526e72}.live-banner .live-time{margin-left:auto;font-weight:700;font-size:12px;white-space:nowrap;text-align:right}
+.timeline{max-width:900px;margin:auto;display:grid;gap:11px}.timeline-row{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:stretch;position:relative}.timeblock{padding:13px 0;text-align:right;color:var(--muted);font-size:12px;line-height:1.6;white-space:nowrap}.timeblock strong{display:block;color:var(--ink);font-size:14px}.event{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:13px 15px;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;min-width:0;transition:transform .18s,box-shadow .18s;animation:enter .3s ease both;animation-delay:var(--delay,0ms)}button.event:hover{transform:translateY(-2px);box-shadow:0 7px 20px #234b6820}.event.fai{background:var(--fai-bg);border-color:#f5deb5;border-left-color:#d99a38}.event.lab{background:var(--lab-bg);border-color:#c6e8df;border-left-color:#169d87}.event.lecture{background:var(--lecture-bg);border-color:#dce3ff;border-left-color:#6d84d7}.event.break{background:var(--break-bg);border-color:#e0e7ef;border-left-color:#9aa9b7;min-height:42px}.event.free{background:#fafbfd;border:1px dashed #d4dfe9;color:var(--muted);min-height:42px}.event.current{outline:2px solid var(--teal);outline-offset:2px;box-shadow:0 0 0 5px #149b8a0c}.event.past:not(.current){opacity:.70}.event-title{font-weight:750;font-size:16px;letter-spacing:-.015em}.event-sub{font-size:12px;margin-top:4px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.event .tag{display:inline-block;font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}.fai .tag{color:var(--fai)}.lab .tag{color:var(--lab)}.lecture .tag{color:var(--lecture)}.break .tag{color:var(--break)}.event-tail{text-align:right;flex-shrink:0;color:var(--muted);font-size:11px}.event-tail b{display:block;color:var(--teal);font-size:10px;text-transform:uppercase;letter-spacing:.04em}.event.break .event-title,.event.free .event-title{font-size:13px}.event.break .event-sub,.event.free .event-sub{margin-top:0}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start}.week-day{border:1px solid var(--line);border-radius:14px;padding:9px;background:#f8fafc;min-width:0}.week-day.today{border-color:#7dc0b6;background:#f1faf8}.week-head{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:5px 2px 10px;border:0;background:transparent;gap:3px}.week-head strong{font-size:14px}.week-head small{font-size:10px;color:var(--muted);display:block}.week-head:hover strong{color:var(--teal)}.week-stack{display:grid;gap:8px}.week .event{display:block;padding:9px;min-height:81px;border-radius:10px;border-left-width:3px}.week .event.break,.week .event.free{min-height:45px;padding:8px}.week .event-title{font-size:13px;overflow-wrap:anywhere}.week .event-sub{font-size:11px;gap:3px}.week .event-tail{text-align:left;margin-top:6px;font-size:10px}.week .tag{font-size:9px}.week .slot-time{font-size:10px;color:var(--muted);font-weight:650;margin-bottom:5px}.empty{padding:32px 15px;text-align:center;color:var(--muted);border:1px dashed #cfdbe6;border-radius:12px;background:#fafbfd}.empty strong{color:var(--ink);display:block;margin-bottom:4px}.week .empty{padding:20px 8px;font-size:12px}.footer{color:var(--muted);font-size:12px;margin-top:14px;text-align:center}.footer details{max-width:850px;margin:auto}.footer summary{cursor:pointer}
+dialog{max-width:min(440px,calc(100vw - 30px));width:100%;border:1px solid var(--line);border-radius:20px;padding:24px;color:var(--ink);box-shadow:0 25px 85px #102e4d55}dialog::backdrop{background:#102e4d75;backdrop-filter:blur(3px)}.modal-top{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:14px}.modal-top h2{font-size:25px;letter-spacing:-.04em}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-grid div{border:1px solid var(--line);border-radius:12px;padding:11px}.detail-grid small{display:block;color:var(--muted);font-size:11px}.detail-grid strong{font-size:14px}.modal-close{border:0;background:#eef2f6;border-radius:10px;width:34px;height:34px;font-size:20px;flex-shrink:0}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 9px #139b8700}}
+@media(max-width:1000px){.week{grid-template-columns:repeat(3,minmax(0,1fr))}.shell{padding:20px}.stat{padding:13px}.stat-icon{display:none}}
+@media(max-width:650px){.shell{padding:12px 12px 25px}.hero{padding:19px 16px;border-radius:18px;align-items:start;gap:12px}.hero h1{font-size:26px}.hero p{font-size:12px}.eyebrow{font-size:10px}.clock strong{font-size:17px}.clock .date,.clock small{font-size:10px}.stats{grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}.stat{padding:10px 12px;border-radius:13px}.stat strong{font-size:21px}.toolbar,.content{padding:13px}.days{display:flex;overflow-x:auto;gap:5px;padding-bottom:4px}.day{min-width:64px;padding:8px 5px}.field{min-width:125px;flex-basis:45%}.check{min-height:25px}.timeline-row{grid-template-columns:82px 1fr;gap:7px}.timeblock{font-size:10px}.timeblock strong{font-size:11px}.event{padding:11px 10px;gap:5px}.event-title{font-size:14px}.event-sub{font-size:11px}.event-tail{font-size:10px}.week{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-head h2{font-size:20px}.live-banner{padding:11px}.live-banner .live-time{display:none}.actions .btn{padding:7px 10px}.seg button{padding:7px 10px}.legend{gap:7px}}
+@media(max-width:370px){.hero{flex-direction:column}.clock{text-align:left}.week{grid-template-columns:1fr}.timeline-row{grid-template-columns:68px 1fr}.event-tail{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white;font-size:10px}.shell{padding:0;max-width:none}.hero{background:white;color:#000;box-shadow:none;border:0;padding:0 0 10px}.hero h1{font-size:25px}.hero p,.eyebrow{color:#333}.clock,.toolbar,.live-banner,.footer,dialog{display:none!important}.stats{margin:5px 0;gap:5px}.stat{box-shadow:none;padding:5px}.stat strong{font-size:16px}.stat-icon{display:none}.panel{box-shadow:none;border:0}.content{padding:0}.week{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.week-day{padding:4px;break-inside:avoid}.week .event{min-height:auto;padding:5px}.week .event-title{font-size:10px}.week .event-sub,.week .slot-time,.week .event-tail{font-size:8px}.event{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none;break-inside:avoid}.event.past{opacity:1}.event.current{outline:none;box-shadow:none}.section-head{margin:6px 0}.legend{font-size:9px}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <h1>SOCET Weekly Timetable</h1>
-
-    <div class="table-wrap">
-      <table aria-label="SOCET weekly timetable">
-        <thead>
-          <tr>
-            <th class="time">Day/Time</th>
-            <th>Monday</th>
-            <th>Tuesday</th>
-            <th>Wednesday</th>
-            <th>Thursday</th>
-            <th>Friday</th>
-            <th>Saturday</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="time">08:20 AM TO 09:10 AM</td>
-            <td rowspan="2"></td>
-            <td class="highlight" rowspan="2">SOCET 7 CE- A<br>A2:CD (JK) (EA-806)</td>
-            <td rowspan="2"></td>
-            <td rowspan="2"></td>
-            <td rowspan="2"></td>
-            <td class="highlight" rowspan="2">SOCET 7 C- M1<br>C2: ICD (JK) (EA-807)</td>
-          </tr>
-          <tr>
-            <td class="time">09:10 AM TO 10:00 AM</td>
-          </tr>
-
-          <tr>
-            <td class="time">10:00 AM TO 10:10 AM</td>
-            <td class="recess" colspan="6">RECESS</td>
-          </tr>
-
-          <tr>
-            <td class="time">10:10 AM TO 11:00 AM</td>
-            <td class="highlight" rowspan="2">SOCET 7 CSE-B<br>B4: CD (JK) (EA-823)</td>
-            <td class="highlight" rowspan="2">SOCET 7 CSE - B<br>B2:CD (JK) (EA-804)</td>
-            <td class="highlight" rowspan="2">SOCET CE-B<br>B1,B3: CD (RJS) (EA-823)</td>
-            <td>SOCET 7 CE- A<br>CD (JK) (EA-604)</td>
-            <td rowspan="2"></td>
-            <td class="highlight" rowspan="2">SOCET 7 C- M1<br>C1: ICD (RJS) (EA-813)</td>
-          </tr>
-          <tr>
-            <td class="time">11:00 AM TO 11:50 AM</td>
-            <td>CD (ASOIT CE-A) (EA-911)</td>
-          </tr>
-
-          <tr>
-            <td class="time">11:50 AM TO 12:20 PM</td>
-            <td class="recess" colspan="6">RECESS</td>
-          </tr>
-
-          <tr>
-            <td class="time">12:20 PM TO 01:10 PM</td>
-            <td rowspan="2"></td>
-            <td>SOCET CSE-B<br>CD (RJS) (EA-604)</td>
-            <td>SOCET 7 CSE - B<br>CD (JK) (EA- 709)</td>
-            <td>CD (ASOIT - CSE-B) (EA-911)</td>
-            <td class="highlight" rowspan="2">socet CE-A<br>A1,A3:CD (RJS) (EA-823)</td>
-            <td rowspan="2"></td>
-          </tr>
-          <tr>
-            <td class="time">01:10 PM TO 02:00 PM</td>
-            <td>SOCET 7 CE- A<br>CD (JK) (EA-603)</td>
-            <td>SOCET 7 CSE - B<br>CD (JK) (EA- 709)</td>
-            <td>SOCET 7 CE A- 709</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="updated">Updated: 11 July</div>
-  </main>
+<main class="shell">
+<header class="hero"><div><div class="eyebrow">SOCET · Semester II</div><h1>My timetable</h1><p>Fundamentals of AI (FAI) &amp; LDP-II</p></div><div class="clock"><div class="date" id="clockDate"></div><strong id="clockTime">--:--</strong><small>India Standard Time</small></div></header>
+<section class="stats" aria-label="Schedule summary">
+<div class="stat"><div><div class="stat-label" id="totalLabel">Scheduled periods</div><strong id="totalCount">0</strong></div><div class="stat-icon" aria-hidden="true">▦</div></div>
+<div class="stat"><div><div class="stat-label">FAI periods</div><strong id="faiCount">0</strong></div><div class="stat-icon" aria-hidden="true">◈</div></div>
+<div class="stat"><div><div class="stat-label">LDP-II lab periods</div><strong id="labCount">0</strong></div><div class="stat-icon" aria-hidden="true">⌘</div></div>
+<div class="stat"><div><div class="stat-label">LDP-II lecture periods</div><strong id="lectureCount">0</strong></div><div class="stat-icon" aria-hidden="true">▤</div></div>
+</section>
+<section class="panel">
+<div class="toolbar">
+<div class="bar"><div class="seg" role="group" aria-label="Timetable view"><button id="dailyBtn" aria-pressed="true">Daily view</button><button id="weeklyBtn" aria-pressed="false">Full week</button></div><div class="actions"><button class="btn primary" id="todayBtn">Today</button><button class="btn" id="printBtn">Print / PDF</button></div></div>
+<div class="days" id="dayPicker" aria-label="Select day"></div>
+<div class="filters">
+<div class="field"><label for="period">Time / session</label><select id="period"><option value="all">All time slots</option><option value="early">Before first recess</option><option value="mid">Between recesses</option><option value="afterFirst">After first recess</option><option value="beforeSecond">Before second recess</option><option value="late">After second recess</option><option value="first">First scheduled class</option><option value="last">Last scheduled class</option><option value="p1">Period 1 · 8:20 AM</option><option value="p2">Period 2 · 9:10 AM</option><option value="p3">Period 3 · 10:10 AM</option><option value="p4">Period 4 · 11:00 AM</option><option value="p5">Period 5 · 12:20 PM</option><option value="p6">Period 6 · 1:10 PM</option></select></div>
+<div class="field"><label for="subject">Class type</label><select id="subject"><option value="all">All subjects</option><option value="fai">FAI</option><option value="lab">LDP-II Lab</option><option value="lecture">LDP-II Lecture</option></select></div>
+<div class="field"><label for="batch">Batch</label><select id="batch"><option value="all">All batches</option><option>A1</option><option>A3</option><option>A4</option><option>A5</option><option>A6</option></select></div>
+<label class="check"><input id="breaks" type="checkbox" checked> Recess</label><label class="check"><input id="free" type="checkbox"> Free slots</label><button class="btn" id="resetBtn">Reset</button>
+</div>
+</div>
+<div class="content">
+<div class="section-head"><div><h2 id="heading">Daily timetable</h2><p id="subheading" aria-live="polite"></p></div><div class="legend"><span><i class="dot fai"></i>FAI</span><span><i class="dot lab"></i>LDP-II Lab</span><span><i class="dot lecture"></i>LDP-II Lecture</span><span><i class="dot break"></i>Recess</span></div></div>
+<div class="live-banner" id="liveBanner"><i class="signal" id="liveSignal" aria-hidden="true"></i><div><strong id="liveTitle"></strong><span id="liveDesc"></span></div><span class="live-time" id="liveTime"></span></div>
+<div id="schedule"></div>
+</div>
+</section>
+<footer class="footer"><details><summary>About the weekly workload</summary> The source lists 6 FAI, 8 LDP-II lab and 7 LDP-II lecture periods (21 total). The grid also includes Friday's A4 lecture marked JD; including that entry gives 22 scheduled periods. Each teaching period lasts 50 minutes.</details></footer>
+</main>
+<dialog id="detail"><div class="modal-top"><div><div class="eyebrow" id="detailType" style="color:#126b65"></div><h2 id="detailTitle"></h2></div><button id="closeDetail" class="modal-close" aria-label="Close class details">×</button></div><div class="detail-grid" id="detailGrid"></div></dialog>
+<script>
+"use strict";
+// Source: Semester II FAI and LDP-II screenshot. A merged cell is one event covering two 50-minute periods.
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const SLOTS=[{start:500,end:550,n:1},{start:550,end:600,n:2},{start:600,end:610,n:0},{start:610,end:660,n:3},{start:660,end:710,n:4},{start:710,end:740,n:0},{start:740,end:790,n:5},{start:790,end:840,n:6}];
+const typeNames={fai:'FAI',lab:'LDP-II Lab',lecture:'LDP-II Lecture',break:'Recess',free:'Free slot'};
+const cls=(slot,span,type,batch,room,sourceLabel,note='')=>({slot,span,type,batch,room,sourceLabel,note,start:SLOTS[slot].start,end:SLOTS[slot+span-1].end});
+const DATA=[
+ [cls(0,2,'lab','A1','EA-805','A1: 3-LDP II'),cls(3,1,'lecture','A4','EA-513','LDP-II(A4)'),cls(4,1,'lecture','A5','EA-514','LDP-II(A5)')],
+ [cls(0,1,'lecture','A5','EA-511','LDP-II(A5)'),cls(3,2,'fai','A3','EA-212','A3:1- FAI'),cls(6,1,'lecture','A5','EA-911','LDP-II(A5)'),cls(7,1,'lecture','A4','EA-514','LDP-II(A4)')],
+ [cls(0,2,'lab','A3','EA-211','A3: 3- LDP-II'),cls(3,2,'lab','A3','EA-212','A3: 1- LDP-II'),cls(6,2,'fai','A6','EA-828','A6: 2- FAI')],
+ [cls(0,2,'fai','A4','EA-812','A4: 2- FAI'),cls(3,1,'lecture','A4','EA-514','LDP-II(A4)'),cls(7,1,'lecture','A5','EA-513','LDP-II(A5)')],
+ [cls(4,1,'lecture','A4','EA-514','LDP-II(A4)','JD'),cls(6,2,'lab','A4','EA-806','A4: 2- LDP-II')],
+ [],[]
+];
+const $=id=>document.getElementById(id);
+const tz='Asia/Kolkata';
+function nowInfo(date=new Date()){
+ const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ const parts=Object.fromEntries(fmt.formatToParts(date).map(p=>[p.type,p.value]));
+ return {day:DAYS.indexOf(parts.weekday),minute:Number(parts.hour)*60+Number(parts.minute),date};
+}
+function time(m){const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+' '+(h<12?'AM':'PM')}
+function range(e){return time(e.start)+' – '+time(e.end)}
+function periods(events){return events.reduce((n,e)=>n+e.span,0)}
+function teaching(e){return ['fai','lab','lecture'].includes(e.type)}
+function eventsFor(day){
+ if(day===6)return [];
+ const output=[];for(let i=0;i<SLOTS.length;i++){
+ const existing=DATA[day].find(e=>e.slot===i);if(existing){output.push(existing);i+=existing.span-1;continue}
+ const s=SLOTS[i];output.push({slot:i,span:1,start:s.start,end:s.end,type:s.n===0?'break':'free',sourceLabel:s.n===0?(i===2?'First recess':'Second recess'):'Free slot'});
+ }return output;
+}
+let current=nowInfo(),selected=current.day,view='daily',lastSignature='';
+function activeFilters(){return {period:$('period').value,type:$('subject').value,batch:$('batch').value,breaks:$('breaks').checked,free:$('free').checked}}
+function filtered(day,filters=activeFilters()){
+ const classes=DATA[day];
+ return eventsFor(day).filter(e=>{
+ const isClass=teaching(e);
+ if(e.type==='break'&&!filters.breaks)return false;
+ if(e.type==='free'&&!filters.free)return false;
+ if(filters.type!=='all'&&e.type!==filters.type)return false;
+ if(filters.batch!=='all'&&e.batch!==filters.batch)return false;
+ const p=filters.period;
+ if(p==='early')return e.start<600;
+ if(p==='mid')return e.start>=610&&e.start<710;
+ if(p==='afterFirst')return e.start>=610;
+ if(p==='beforeSecond')return e.start<710;
+ if(p==='late')return e.start>=740;
+ if(p==='first')return e===classes[0];
+ if(p==='last')return e===classes[classes.length-1];
+ if(p.startsWith('p'))return SLOTS.slice(e.slot,e.slot+e.span).some(s=>s.n===Number(p.slice(1)));
+ return true;
+ });
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function status(e,day){if(day!==current.day)return '';return current.minute>=e.start&&current.minute<e.end?'current':current.minute>=e.end?'past':''}
+function eventCard(e,day,week,index){
+ const isClass=teaching(e),state=status(e,day),title=isClass?(e.sourceLabel+(e.note?' · '+e.note:'')):e.sourceLabel;
+ const attrs=isClass?'type="button" data-day="'+day+'" data-slot="'+e.slot+'" aria-label="'+escapeHtml(title+', '+e.room+', '+range(e))+'"':'';
+ const tag=isClass?'button':'div';
+ return '<'+tag+' '+attrs+' class="event '+e.type+' '+state+'" style="--delay:'+Math.min(index*30,180)+'ms">'+(week?'<div class="slot-time">'+range(e)+'</div>':'')+'<div>'+ (isClass?'<div class="tag">'+typeNames[e.type]+'</div>':'')+'<div class="event-title">'+escapeHtml(title)+'</div>'+(isClass?'<div class="event-sub"><span>'+escapeHtml(e.batch)+'</span><span>·</span><span>'+escapeHtml(e.room)+'</span></div>':'')+'</div><div class="event-tail">'+(state==='current'?'<b>Happening now</b>':'')+(e.end-e.start)+' min'+(isClass?' · '+e.span+' period'+(e.span===1?'':'s'):'')+'</div></'+tag+'>';
+}
+function empty(day){return '<div class="empty"><strong>'+(!DATA[day].length?'No classes scheduled':'No matching sessions')+'</strong>'+(!DATA[day].length?'Enjoy your free day.':'Try changing the filters.')+'</div>'}
+function drawDays(){
+ $('dayPicker').hidden=view==='weekly';$('dayPicker').style.display=view==='weekly'?'none':'';
+ $('dayPicker').innerHTML=DAYS.map((d,i)=>'<button type="button" class="day '+(current.day===i?'is-today':'')+'" data-pick="'+i+'" aria-pressed="'+(i===selected)+'" aria-label="'+d+(i===current.day?', today':'')+'"><strong>'+d.slice(0,3)+'</strong><span>'+periods(DATA[i])+' periods</span></button>').join('');
+}
+function render(){
+ drawDays();$('dailyBtn').setAttribute('aria-pressed',view==='daily');$('weeklyBtn').setAttribute('aria-pressed',view==='weekly');
+ const days=view==='daily'?[selected]:[0,1,2,3,4,5], lists=days.map(day=>filtered(day)), classes=lists.flat().filter(teaching);
+ $('totalLabel').textContent=view==='daily'?'Visible day periods':'Visible week periods';
+ $('totalCount').textContent=periods(classes);for(const key of ['fai','lab','lecture'])$(key+'Count').textContent=periods(classes.filter(e=>e.type===key));
+ $('heading').textContent=view==='daily'?DAYS[selected]+(selected===current.day?' · Today':''):'Full week';
+ $('subheading').textContent=classes.length+' class session'+(classes.length===1?'':'s')+' · '+periods(classes)+' teaching period'+(periods(classes)===1?'':'s')+(view==='weekly'?' · Monday to Saturday':'');
+ if(view==='daily'){
+ const list=lists[0];
+ $('schedule').innerHTML=(!DATA[selected].length&&!list.some(e=>teaching(e))?empty(selected):'')+(list.length?'<div class="timeline">'+list.map((e,i)=>'<div class="timeline-row"><div class="timeblock"><strong>'+time(e.start)+'</strong>'+time(e.end)+'</div>'+eventCard(e,selected,false,i)+'</div>').join('')+'</div>':(DATA[selected].length?empty(selected):''));
+ }else{
+ $('schedule').innerHTML='<div class="week">'+days.map((d,i)=>'<section class="week-day '+(d===current.day?'today':'')+'"><button class="week-head" data-open-day="'+d+'" aria-label="Open '+DAYS[d]+'"><span><strong>'+DAYS[d]+'</strong><small>'+periods(lists[i].filter(teaching))+' periods'+(d===current.day?' · Today':'')+'</small></span><span aria-hidden="true">›</span></button>'+(!DATA[d].length?empty(d):'')+'<div class="week-stack">'+(lists[i].length?lists[i].map((e,j)=>eventCard(e,d,true,j)).join(''):(DATA[d].length?empty(d):''))+'</div></section>').join('')+'</div>';
+ }
+}
+function updateClock(){
+ const prev=current;current=nowInfo();
+ $('clockDate').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(current.date);
+ $('clockTime').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:tz,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(current.date).toUpperCase();
+ const today=DATA[current.day],events=eventsFor(current.day),active=events.find(e=>current.minute>=e.start&&current.minute<e.end),next=today.find(e=>e.start>current.minute);
+ let title,desc,remaining='';
+ if(!today.length){title='No classes today';desc='There are no teaching sessions scheduled for '+DAYS[current.day]+'.'}
+ else if(active&&teaching(active)){title='In progress · '+active.sourceLabel;desc=active.room+(active.note?' · '+active.note:'')+' · '+range(active);remaining=(active.end-current.minute)+' min left'}
+ else if(active&&active.type==='break'){title=active.sourceLabel+' · In progress';desc=next?'Next: '+next.sourceLabel+' at '+time(next.start):'No more classes today';remaining=(active.end-current.minute)+' min left'}
+ else if(next){title='Up next · '+next.sourceLabel;desc=next.room+' · '+range(next);remaining='Starts in '+(next.start-current.minute)+' min'}
+ else{title='All classes finished';desc='No more teaching sessions scheduled today.'}
+ $('liveTitle').textContent=title;$('liveDesc').textContent=desc;$('liveTime').textContent=remaining;$('liveSignal').classList.toggle('pulse',Boolean(active&&today.length));
+ const signature=current.day+':'+current.minute;
+ if(signature!==lastSignature){lastSignature=signature;if(prev.day!==current.day&&selected===prev.day&&view==='daily')selected=current.day;render()}
+}
+function pick(day){selected=day;view='daily';render()}
+$('dayPicker').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)pick(Number(b.dataset.pick))});
+$('dailyBtn').addEventListener('click',()=>{view='daily';render()});
+$('weeklyBtn').addEventListener('click',()=>{view='weekly';render()});
+$('todayBtn').addEventListener('click',()=>pick(nowInfo().day));
+$('printBtn').addEventListener('click',()=>window.print());
+for(const id of ['period','subject','batch','breaks','free'])$(id).addEventListener('change',render);
+$('resetBtn').addEventListener('click',()=>{$('period').value=$('subject').value=$('batch').value='all';$('breaks').checked=true;$('free').checked=false;render()});
+$('schedule').addEventListener('click',ev=>{
+ const dayBtn=ev.target.closest('[data-open-day]');if(dayBtn){pick(Number(dayBtn.dataset.openDay));return}
+ const b=ev.target.closest('[data-slot]');if(!b)return;
+ const day=Number(b.dataset.day),e=DATA[day].find(x=>x.slot===Number(b.dataset.slot));if(!e)return;
+ $('detailType').textContent=typeNames[e.type];$('detailTitle').textContent=e.sourceLabel;
+ $('detailGrid').innerHTML=Object.entries({'Day':DAYS[day],'Time':range(e),'Batch':e.batch,'Room':e.room,'Duration':(e.end-e.start)+' minutes','Teaching periods':e.span,...(e.note?{'Note':e.note}:{})}).map(([k,v])=>'<div><small>'+escapeHtml(k)+'</small><strong>'+escapeHtml(v)+'</strong></div>').join('');
+ $('detail').showModal();
+});
+$('closeDetail').addEventListener('click',()=>$('detail').close());
+$('detail').addEventListener('click',e=>{if(e.target===$('detail')){const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('detail').close()}});
+updateClock();setInterval(updateClock,1000);
+</script>
 </body>
 </html>
